@@ -12,4 +12,6 @@
 | 8 | 2026-12-24 | Scheduled times stored as local TIMESTAMP_NTZ | BTS and Open-Meteo (timezone=auto) both use airport local time; no time zone conversion needed for the join |
 | 9 | 2026-12-24 | Invalid rows go to a quarantine table with the reason; run fails above 0.1% | Nothing is silently dropped, and a broken rule is caught instead of hiding data |
 | 10 | 2026-12-24 | Silver processes only new months and writes with replaceWhere | Incremental and idempotent: re-runs never duplicate a month |
-| 11 | 2026-12-24 | Weather for the top 30 origin airports of 2025, years 2023-2025 first | Covers ~34% of 2025 flights at both ends (63% at origin) and fits the free Open-Meteo quota (~2,350 weighted calls) |
+| 11 | 2026-12-24 | Weather for the top 30 origin airports of 2025, years 2023-2025 first | Covers 33.6% of 2025 flights at both ends (63% at origin) and fits the free Open-Meteo quota (~2,350 weighted calls) |
+| 12 | 2026-12-24 | Target = arrival delay >= 15 min on completed flights only | Cancelled and diverted flights have no arrival delay; predicting them is a different problem. Late rate 2023-2025: 21.1% |
+| 13 | 2026-12-24 | Model scope: 2023-2025, both airports in the top 30 | EDA: volume fell to ~28% in May 2020 and the late rate stayed below 15% until mid-2021, so 2020-2021 do not represent today. Weather exists only for the top 30 (~7.6M flights, no missing weather) |
