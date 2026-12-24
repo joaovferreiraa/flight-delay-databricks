@@ -12,3 +12,4 @@
 | 8 | 2026-12-24 | Scheduled times stored as local TIMESTAMP_NTZ | BTS and Open-Meteo (timezone=auto) both use airport local time; no time zone conversion needed for the join |
 | 9 | 2026-12-24 | Invalid rows go to a quarantine table with the reason; run fails above 0.1% | Nothing is silently dropped, and a broken rule is caught instead of hiding data |
 | 10 | 2026-12-24 | Silver processes only new months and writes with replaceWhere | Incremental and idempotent: re-runs never duplicate a month |
+| 11 | 2026-12-24 | Weather for the top 30 origin airports of 2025, years 2023-2025 first | Covers ~34% of 2025 flights at both ends (63% at origin) and fits the free Open-Meteo quota (~2,350 weighted calls) |

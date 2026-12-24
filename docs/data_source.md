@@ -13,3 +13,16 @@
 
 ## Re-checked in the pipeline
 - pipelines/01_bronze_flights asserts row counts per month and the 71-field layout on every run.
+
+# Data source: Open-Meteo historical weather
+
+- API: https://archive-api.open-meteo.com/v1/archive (free tier, CC BY 4.0)
+- Hourly variables: temperature_2m, precipitation, snowfall, wind_speed_10m, wind_gusts_10m, cloud_cover, weather_code
+- timezone=auto: hours are local to each airport, matching the BTS schedule
+- Stored raw as /Volumes/flights/bronze/raw/open_meteo/iata=XXX/year=YYYY.json
+
+# Data source: OurAirports
+
+- https://ourairports.com/data/ (airports.csv, public domain)
+- Used only for airport latitude and longitude, by IATA code
+- Stored at /Volumes/flights/bronze/raw/_meta/ourairports_airports.csv
