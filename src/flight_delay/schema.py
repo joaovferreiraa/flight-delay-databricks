@@ -44,8 +44,10 @@ SILVER_COLUMNS = [
 # c08 (flight date, yyyyMMdd) is parsed to a date separately in cleaning.py
 FLIGHT_DATE_POSITION = 8
 
-# One row per operated flight
-KEY_COLUMNS = ["op_carrier", "op_flight_number", "origin", "flight_date", "sched_dep_hhmm"]
+# One row per operated flight. 
+#   dest is needed: in Apr 2020 Spirit reused flight number 
+#   and time from the same origin to different destinations
+KEY_COLUMNS = ["op_carrier", "op_flight_number", "origin", "dest", "flight_date", "sched_dep_hhmm"]
 
 # Known only after the flight. Never use as model features (leakage).
 POST_FLIGHT_COLUMNS = [
