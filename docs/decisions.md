@@ -15,3 +15,6 @@
 | 11 | 2026-12-24 | Weather for the top 30 origin airports of 2025, years 2023-2025 first | Covers 33.6% of 2025 flights at both ends (63% at origin) and fits the free Open-Meteo quota (~2,350 weighted calls) |
 | 12 | 2026-12-24 | Target = arrival delay >= 15 min on completed flights only | Cancelled and diverted flights have no arrival delay; predicting them is a different problem. Late rate 2023-2025: 21.1% |
 | 13 | 2026-12-24 | Model scope: 2023-2025, both airports in the top 30 | EDA: volume fell to ~28% in May 2020 and the late rate stayed below 15% until mid-2021, so 2020-2021 do not represent today. Weather exists only for the top 30 (~7.6M flights, no missing weather) |
+| 14 | 2026-12-24 | Time split: train 2023-2024, test 2025 | A random split leaks same-day weather and traffic between train and test |
+| 15 | 2026-12-24 | Baseline = logistic regression on a 400k sample; main metric PR-AUC | Simple, explainable reference; PR-AUC reflects the 23% positive class |
+| 16 | 2026-12-24 | Weather as a UC feature table keyed by airport and local hour | Same lookup in training and inference avoids training-serving skew |
